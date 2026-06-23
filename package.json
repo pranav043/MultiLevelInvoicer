@@ -1,0 +1,29 @@
+{
+  "name": "payoneer-access-control",
+  "version": "0.1.0",
+  "description": "Multi-tenant access control reference implementation",
+  "private": true,
+  "workspaces": [
+    "code/frontend",
+    "code/backend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm -w code/backend run dev",
+    "dev:frontend": "npm -w code/frontend run dev",
+    "build": "npm -w code/frontend run build && npm -w code/backend run build",
+    "start": "npm -w code/backend start",
+    "test": "npm -w code/backend run test && npm -w code/frontend run test",
+    "test:backend": "npm -w code/backend run test",
+    "test:coverage": "npm -w code/backend run test:coverage && npm -w code/frontend run test:coverage",
+    "lint": "npm -w code/backend run lint && npm -w code/frontend run lint",
+    "lint:fix": "npm -w code/backend run lint:fix && npm -w code/frontend run lint:fix",
+    "format": "npm -w code/backend run format && npm -w code/frontend run format",
+    "format:check": "npm -w code/backend run format:check && npm -w code/frontend run format:check",
+    "check": "npm run lint && npm run format:check && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
